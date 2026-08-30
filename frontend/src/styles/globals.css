@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — the space/observatory palette from the root README.
+ * These are the literal values; tailwind.config.ts exposes them as utility
+ * classes (bg-space-void, text-star, etc.) so components never hardcode a
+ * hex value directly.
+ *
+ * Color reasoning: a two-accent system (amber + teal) modeled on real
+ * narrowband astrophotography — the "Hubble palette" combining Hα and OIII
+ * emission — rather than one neon accent dropped on pure black.
+ */
+:root {
+  --space-void: #0a0e1a;
+  --space-deep: #12172b;
+  --space-line: #232b45;
+
+  --star-white: #f2f4f8;
+  --star-dim: #8a93ad;
+
+  --nebula-warm: #e8a657;
+  --nebula-cool: #5fc9d6;
+
+  --app-danger: #e0607a;
+}
+
+html,
+body {
+  /* The Mini App manages its own scroll containers; letting the body itself
+     scroll too causes a visible double-scroll feel on some Telegram clients. */
+  height: 100%;
+  overflow: hidden;
+  background: var(--space-void);
+}
+
+body {
+  margin: 0;
+  color: var(--star-white);
+  font-family: theme('fontFamily.body');
+  -webkit-tap-highlight-color: transparent;
+  /* App-like feel: no accidental text selection on taps. Opt back in with .selectable. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.selectable {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#root {
+  height: 100%;
+  /* Respect the safe-area insets viewport.bindCssVars() injects (see
+     lib/telegram.ts) so content doesn't sit under a notch or home indicator. */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+h1,
+h2,
+h3 {
+  font-family: theme('fontFamily.display');
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Timestamps, coordinates, log tags — every data readout uses the mono
+   face, kept consistent through this one class rather than repeating the
+   font-family utility at every call site. */
+.data-readout {
+  font-family: theme('fontFamily.mono');
+  letter-spacing: 0.02em;
+}
+
+::selection {
+  background: var(--nebula-warm);
+  color: var(--space-void);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--space-line);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
