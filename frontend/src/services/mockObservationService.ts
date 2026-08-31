@@ -2,9 +2,7 @@ import type {
   Author,
   Comment,
   Observation,
-  ObservationFilters,
-  ObservationInput,
-  Page,
+  ObservationFilters
 } from '@/types';
 import type { ObservationService } from './types';
 
